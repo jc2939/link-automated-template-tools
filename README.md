@@ -5,4 +5,5 @@ This project is a Microsoft add-in that will make numerous tasks in Microsoft Of
 - Jerry Chen
 - Tyler Combs
 - Daniel Jara
+- Oscar Li
 - Ty Platow
