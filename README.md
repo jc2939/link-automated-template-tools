@@ -3,3 +3,4 @@ This project is a Microsoft add-in that will make numerous tasks in Microsoft Of
 
 # Authors
 - Jerry Chen
+- Ty Platow
