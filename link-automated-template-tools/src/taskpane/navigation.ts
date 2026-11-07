@@ -7,8 +7,17 @@ const viewElementIds: Record<ViewId, string> = {
 };
 
 /**
+ * Checks whether a string is a known screen id.
+ * `value` comes from a button's `data-nav` attribute (or null if missing).
+ * Returns true when the value is a registered ViewId.
+ */
+function isViewId(value: string | null): value is ViewId {
+  return value !== null && value in viewElementIds;
+}
+
+/**
  * Shows one task-pane screen and hides the others.
- * `view` is the screen to show: home or the images tool.
+ * `view` is the screen to show (home or a feature view).
  * Returns nothing.
  */
 export function showView(view: ViewId): void {
@@ -22,20 +31,17 @@ export function showView(view: ViewId): void {
 }
 
 /**
- * Wires the feature button and the back button.
- * There are no parameters; the buttons are already in the page.
+ * Wires every button that has a `data-nav` attribute to switch screens.
+ * There are no parameters; home and back buttons declare their target in HTML.
  * Returns nothing.
  */
 export function initNavigation(): void {
-  const navImages = document.getElementById("nav-images");
-  if (navImages) {
-    navImages.onclick = () => showView("images");
-  }
-
-  document.querySelectorAll<HTMLButtonElement>(".back-btn[data-nav]").forEach((button) => {
+  document.querySelectorAll<HTMLButtonElement>("[data-nav]").forEach((button) => {
     button.onclick = () => {
       const target = button.getAttribute("data-nav");
-      showView(target === "images" ? "images" : "home");
+      if (isViewId(target)) {
+        showView(target);
+      }
     };
   });
 }
