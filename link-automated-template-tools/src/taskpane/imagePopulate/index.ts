@@ -1,0 +1,68 @@
+/* global console, document, Office */
+
+import { buildImageMap } from "./imageFiles";
+import { insertIntoPowerPoint } from "./powerpointImages";
+import { insertIntoWord } from "./wordImages";
+
+/**
+ * Writes a status line under the Populate button.
+ * `message` is the text to show the user.
+ * Returns nothing.
+ */
+function setStatus(message: string): void {
+  const status = document.getElementById("status-message");
+  if (status) {
+    status.innerText = message;
+  }
+}
+
+/**
+ * Reads the selected folder and inserts matching images into the open document.
+ * There are no parameters; the folder comes from the `#folderInput` element.
+ * Returns a promise that resolves when the insert finishes or an error is reported.
+ */
+async function handlePopulateImages(): Promise<void> {
+  const input = document.getElementById("folderInput") as HTMLInputElement | null;
+  if (!input?.files || input.files.length === 0) {
+    setStatus("Please select a folder containing images first.");
+    return;
+  }
+
+  setStatus("Processing images...");
+  try {
+    const imageMap = await buildImageMap(input.files);
+    if (imageMap.size === 0) {
+      setStatus("No images were found in that folder.");
+      return;
+    }
+
+    const host = Office.context.host;
+    if (host === Office.HostType.Word) {
+      await insertIntoWord(imageMap);
+    } else if (host === Office.HostType.PowerPoint) {
+      await insertIntoPowerPoint(imageMap);
+    } else {
+      setStatus("Auto Populate Images works in Word and PowerPoint.");
+      return;
+    }
+
+    setStatus("Done populating images!");
+  } catch (error) {
+    console.error(error);
+    setStatus("Could not populate images. Please try again.");
+  }
+}
+
+/**
+ * Binds the Populate Images button to the folder workflow.
+ * There are no parameters.
+ * Returns nothing.
+ */
+export function initImagesView(): void {
+  const runButton = document.getElementById("run");
+  if (runButton) {
+    runButton.onclick = () => {
+      void handlePopulateImages();
+    };
+  }
+}
