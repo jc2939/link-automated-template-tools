@@ -11,6 +11,9 @@ This project is a Microsoft add-in that will make numerous tasks in Microsoft Of
 4. To start the add-in, run `npm start`.
 5. To stop the add in, run `npm stop`.
 
+## Testing
+This project utilizes Jest to perform tests on functionality. You can run tests using the command `npm test`
+
 # Authors
 - Jerry Chen
 - Tyler Combs
