@@ -11,7 +11,7 @@ const viewElementIds: Record<ViewId, string> = {
  * `value` comes from a button's `data-nav` attribute (or null if missing).
  * Returns true when the value is a registered ViewId.
  */
-function isViewId(value: string | null): value is ViewId {
+export function isViewId(value: string | null): value is ViewId {
   return value !== null && value in viewElementIds;
 }
 
