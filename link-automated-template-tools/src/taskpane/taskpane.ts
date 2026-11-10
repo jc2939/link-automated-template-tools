@@ -26,7 +26,7 @@ function startTaskPane(info: { host: Office.HostType }): void {
         };
       };
     };
-    officeWithTaskPaneApi.extensionLifeCycle.taskpane.setWidth(400);
+    officeWithTaskPaneApi.extensionLifeCycle.taskpane.setWidth(425);
   }
 
   const sideload = document.getElementById("sideload-msg");
