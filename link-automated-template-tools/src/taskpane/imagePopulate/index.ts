@@ -30,9 +30,13 @@ async function handlePopulateImages(): Promise<void> {
 
   setStatus("Processing images...");
   try {
-    const imageMap = await buildImageMap(input.files);
+  // CHANGED: destructure the new return value and pass setStatus for progress text.
+  const { imageMap, failed } = await buildImageMap(input.files, setStatus);
     if (imageMap.size === 0) {
-      setStatus("No images were found in that folder.");
+      // CHANGED: mention failures if that's why nothing was usable.
+      setStatus(failed.length
+        ? `No images could be used. Failed: ${failed.join(", ")}`
+        : "No images were found in that folder.");
       return;
     }
 
@@ -45,8 +49,10 @@ async function handlePopulateImages(): Promise<void> {
       setStatus("Auto Populate Images works in Word and PowerPoint.");
       return;
     }
-
-    setStatus("Done populating images!");
+      // CHANGED: report HEIC failures instead of always saying "Done"
+    setStatus(failed.length
+      ? `Done, but ${failed.length} HEIC file(s) couldn't be converted: ${failed.join(", ")}`
+      : "Done!");
   } catch (error) {
     console.error(error);
     setStatus("Could not populate images. Please try again.");
