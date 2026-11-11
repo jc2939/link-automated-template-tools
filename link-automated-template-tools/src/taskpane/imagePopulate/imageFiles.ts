@@ -68,14 +68,9 @@ export async function buildImageMap(
 
   for (let index = 0; index < files.length; index += 1) {
     const file = files[index];
-    const heic = isHeic(file);
-
-    // HEIC files can have an empty MIME type
-    if (!heic && !file.type.startsWith("image/")) {
-      continue;
-    }
-    let blob: Blob = file;
-    if (heic) {
+    let blob: Blob;
+    //CHANGED: Combined the if checks into one chain for readability
+    if (isHeic(file)) {
       onProgress?.(`Converting ${file.name}...`);
       try {
         blob = await convertHeicToJpeg(file);
@@ -84,6 +79,10 @@ export async function buildImageMap(
         failed.push(file.name);
         continue;
       }
+    } else if (file.type.startsWith("image/")) {
+      blob = file;
+    } else {
+      continue; // not an image
     }
     // The key is the ORIGINAL name, so IMG_1234.heic still matches "IMG_1234".
     imageMap.set(imageKeyFromFileName(file.name), await readFileAsBase64(blob));
