@@ -4,6 +4,9 @@ module.exports = {
   roots: ["<rootDir>/../tests"],
   testMatch: ["**/*.test.ts"],
   moduleFileExtensions: ["ts", "js"],
+  moduleNameMapper: {
+    "^heic2any$": "<rootDir>/__mocks__/heic2any.ts",
+  },
   transform: {
     "^.+\\.ts$": [
       "ts-jest",
