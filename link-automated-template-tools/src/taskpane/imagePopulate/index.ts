@@ -28,6 +28,19 @@ async function handlePopulateImages(): Promise<void> {
     return;
   }
 
+  // NEW: read the optional width in inches and convert to points (Word uses 72 per inch).
+  const widthInput = document.getElementById("imageWidth") as HTMLInputElement | null;
+  const widthText = widthInput?.value.trim() ?? "";
+  let targetWidthPts: number | null = null;
+  if (widthText !== "") {
+    const inches = parseFloat(widthText);
+    if (!(inches > 0)) {
+      setStatus("Please enter a width greater than 0, like 3.5.");
+      return;
+    }
+    targetWidthPts = inches * 72;
+  }
+
   setStatus("Processing images...");
   try {
   // CHANGED: destructure the new return value and pass setStatus for progress text.
@@ -42,7 +55,7 @@ async function handlePopulateImages(): Promise<void> {
 
     const host = Office.context.host;
     if (host === Office.HostType.Word) {
-      await insertIntoWord(imageMap);
+      await insertIntoWord(imageMap, targetWidthPts);
     } else if (host === Office.HostType.PowerPoint) {
       await insertIntoPowerPoint(imageMap);
     } else {
