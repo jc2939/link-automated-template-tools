@@ -17,6 +17,8 @@ module.exports = {
           esModuleInterop: true,
           strict: true,
           types: ["jest", "node"],
+          baseUrl: __dirname,
+          paths: { heic2any: ["__mocks__/heic2any.ts"] },
         },
       },
     ],
