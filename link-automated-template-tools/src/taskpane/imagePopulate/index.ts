@@ -28,25 +28,44 @@ async function handlePopulateImages(): Promise<void> {
     return;
   }
 
+  // NEW: read the optional width in inches and convert to points (Word uses 72 per inch).
+  const widthInput = document.getElementById("imageWidth") as HTMLInputElement | null;
+  const widthText = widthInput?.value.trim() ?? "";
+  let targetWidthPts: number | null = null;
+  if (widthText !== "") {
+    const inches = parseFloat(widthText);
+    if (!(inches > 0)) {
+      setStatus("Please enter a width greater than 0, like 3.5.");
+      return;
+    }
+    targetWidthPts = inches * 72;
+  }
+
   setStatus("Processing images...");
   try {
-    const imageMap = await buildImageMap(input.files);
+  // CHANGED: destructure the new return value and pass setStatus for progress text.
+  const { imageMap, failed } = await buildImageMap(input.files, setStatus);
     if (imageMap.size === 0) {
-      setStatus("No images were found in that folder.");
+      // CHANGED: mention failures if that's why nothing was usable.
+      setStatus(failed.length
+        ? `No images could be used. Failed: ${failed.join(", ")}`
+        : "No images were found in that folder");
       return;
     }
 
     const host = Office.context.host;
     if (host === Office.HostType.Word) {
-      await insertIntoWord(imageMap);
+      await insertIntoWord(imageMap, targetWidthPts);
     } else if (host === Office.HostType.PowerPoint) {
       await insertIntoPowerPoint(imageMap);
     } else {
       setStatus("Auto Populate Images works in Word and PowerPoint.");
       return;
     }
-
-    setStatus("Done populating images!");
+      // CHANGED: report HEIC failures instead of always saying "Done"
+    setStatus(failed.length
+      ? `Done, but ${failed.length} HEIC file(s) couldn't be converted: ${failed.join(", ")}`
+      : "Done");
   } catch (error) {
     console.error(error);
     setStatus("Could not populate images. Please try again.");

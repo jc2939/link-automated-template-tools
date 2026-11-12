@@ -28,6 +28,7 @@
   },
   "dependencies": {
     "core-js": "^3.36.0",
+    "heic2any": "^0.0.4",
     "regenerator-runtime": "^0.14.1"
   },
   "devDependencies": {
