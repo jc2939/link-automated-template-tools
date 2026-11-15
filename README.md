@@ -12,6 +12,7 @@ This project is a Microsoft add-in that will make numerous tasks in Microsoft Of
 5. To stop the add in, run `npm stop`.
 
 # Authors
+- Caleb Alemu
 - Jerry Chen
 - Tyler Combs
 - Daniel Jara
