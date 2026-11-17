@@ -1,16 +1,9 @@
 name: .NET tests
 
 on:
-  push:
-    paths:
-      - "link-automated-template-tools/src/agent/**"
-      - "tests/agent-tests/**"
-      - ".github/workflows/dotnet-tests.yml"
   pull_request:
-    paths:
-      - "link-automated-template-tools/src/agent/**"
-      - "tests/agent-tests/**"
-      - ".github/workflows/dotnet-tests.yml"
+  push:
+    branches: [main]
 
 permissions:
   contents: read
