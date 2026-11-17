@@ -1,0 +1,33 @@
+name: .NET tests
+
+on:
+  push:
+    paths:
+      - "link-automated-template-tools/src/agent/**"
+      - "tests/agent-tests/**"
+      - ".github/workflows/dotnet-tests.yml"
+  pull_request:
+    paths:
+      - "link-automated-template-tools/src/agent/**"
+      - "tests/agent-tests/**"
+      - ".github/workflows/dotnet-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build and test .NET
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Run tests
+        run: dotnet test tests/agent-tests/ProjectLinks.Agent.Tests.csproj --configuration Release
