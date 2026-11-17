@@ -18,6 +18,17 @@ function startTaskPane(info: { host: Office.HostType }): void {
     return;
   }
 
+  if (Office.context.requirements.isSetSupported("TaskPaneApi", "1.1")) {
+    const officeWithTaskPaneApi = Office as typeof Office & {
+      extensionLifeCycle: {
+        taskpane: {
+          setWidth(width: number): void;
+        };
+      };
+    };
+    officeWithTaskPaneApi.extensionLifeCycle.taskpane.setWidth(425);
+  }
+
   const sideload = document.getElementById("sideload-msg");
   const appBody = document.getElementById("app-body");
   if (sideload) {
