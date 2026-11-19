@@ -28,12 +28,15 @@ Below is a list of currently implemented features, features currently in develop
 - Converting .HEIC image files to .JPEG to be used within a Microsoft Word document
 
 ### In-Development
-- 
+- Data Linking: Being able to pull data from other Microsoft Office Files.
 
 ### Planned
 - 
 
 ## Documentation
+
+## Current Bugs
+- There is an issue currently under investigation where if the add-in taskpane isn't large enough, add-in is unable to open file explorer to select files
 
 ### Architecture Diagrams
 Below you will find the architecture diagrams created during our team's first sprint. Our development is going to based off these diagrams.
