@@ -8,18 +8,18 @@
         "additionalLanguages": []
     },
     "developer": {
-        "name": "Contoso",
+        "name": "LINK'in Park",
         "websiteUrl": "https://www.contoso.com",
         "privacyUrl": "https://www.contoso.com/privacy",
         "termsOfUseUrl": "https://www.contoso.com/servicesagreement"
     },
     "name": {
-        "short": "link-automated-template-tools",
-        "full": "Contoso Task Pane Add-in"
+        "short": "LATT",
+        "full": "LINK Automated Template Tools"
     },
     "description": {
-        "short": "A template to get started.",
-        "full": "This is the template to get started."
+        "short": "Create and link template files",
+        "full": "An Add-in for the creation and linking of template files"
     },
     "icons": {
         "outline": "assets/outline.png",
@@ -133,7 +133,7 @@
                             "groups": [
                                 {
                                     "id": "msgReadGroup",
-                                    "label": "Contoso Add-in",
+                                    "label": "LATT",
                                     "icons": [
                                         {
                                             "size": 16,
@@ -169,14 +169,14 @@
                                             ],
                                             "supertip": {
                                                 "title": "Show Task Pane",
-                                                "description": "Opens a task pane"
+                                                "description": "Open the task pane"
                                             },
                                             "actionId": "TaskPaneRuntimeShowMail"
                                         },
                                         {
                                             "id": "ActionButton",
                                             "type": "button",
-                                            "label": "Perform an action",
+                                            "label": "Perform an Action",
                                             "icons": [
                                                 {
                                                     "size": 16,
@@ -192,8 +192,8 @@
                                                 }
                                             ],
                                             "supertip": {
-                                                "title": "Perform an action",
-                                                "description": "Perform an action when clicked."
+                                                "title": "Perform an Action",
+                                                "description": "Perform an action when clicked"
                                             },
                                             "actionId": "action"
                                         }
@@ -213,7 +213,7 @@
                             "groups": [
                                 {
                                     "id": "mainRibbonGroup",
-                                    "label": "Contoso Add-in",
+                                    "label": "LINK ATT",
                                     "icons": [
                                         {
                                             "size": 16,
@@ -249,7 +249,7 @@
                                             ],
                                             "supertip": {
                                                 "title": "Show Task Pane",
-                                                "description": "Opens a task pane"
+                                                "description": "Open the task pane to access all features"
                                             },
                                             "actionId": "TaskPaneRuntimeShow"
                                         },
@@ -273,7 +273,7 @@
                                             ],
                                             "supertip": {
                                                 "title": "Perform an action",
-                                                "description": "Perform an action when clicked."
+                                                "description": "Perform an action when clicked"
                                             },
                                             "actionId": "action"
                                         }
