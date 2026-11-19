@@ -1,6 +1,8 @@
 /* global document, Office */
 
 import { initImagesView } from "./imagePopulate";
+import { initProjectDataView } from "./projectData";
+import { initDataLinkingView } from "./dataLinking";
 import { initNavigation, showView } from "./navigation";
 
 /**
@@ -29,6 +31,8 @@ function startTaskPane(info: { host: Office.HostType }): void {
 
   initNavigation();
   initImagesView();
+  initProjectDataView();
+  initDataLinkingView();
   showView("home");
 }
 

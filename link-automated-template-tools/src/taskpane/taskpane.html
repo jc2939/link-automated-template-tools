@@ -15,17 +15,28 @@
         <h2>Please sideload the add-in to use it.</h2>
     </section>
     <div id="app-body" style="display: none;">
+
+        <!-- Home -->
         <section id="view-home">
             <h2>LINK Automated Template Tools</h2>
-            <p>Choose a tool.</p>
+            <p>Choose a tool. Project Data stores values in the add-in; Data Linking pulls from files in a project folder.</p>
             <div class="home-actions">
                 <button class="feature-btn" type="button" data-nav="images">
                     Auto Populate Images
                     <small>Insert images from a folder into placeholders</small>
                 </button>
+                <button class="feature-btn" type="button" data-nav="project">
+                    Project Data
+                    <small>Fill fields once, insert into templates, then update</small>
+                </button>
+                <button class="feature-btn" type="button" data-nav="linking">
+                    Data Linking
+                    <small>Link named values across Word/Excel files in a folder</small>
+                </button>
             </div>
         </section>
 
+        <!-- Populate Images -->
         <section id="view-images" class="hidden">
             <div class="nav-row">
                 <button class="back-btn" data-nav="home" type="button">← Home</button>
@@ -39,6 +50,77 @@
             <button id="run" class="primary-btn" type="button">Populate Images</button>
             <p id="status-message"></p>
         </section>
+
+        <!-- Project Data -->
+        <section id="view-project" class="hidden">
+            <div class="nav-row">
+                <button class="back-btn" data-nav="home" type="button">← Home</button>
+            </div>
+            <h2>Project Data</h2>
+            <p>Enter values once for this project. Insert fields into a template, then update the open document.</p>
+            <div id="field-list" class="field-list"></div>
+            <div class="toolbar">
+                <button id="add-field" class="secondary-btn" type="button">Add Field</button>
+                <button id="update-documents" class="primary-btn" type="button">Update Documents</button>
+            </div>
+            <p class="hint">Update fills the currently open Word document. Open another template and update again to apply the same project values.</p>
+            <p id="project-status"></p>
+        </section>
+
+        <!-- Data Linking -->
+        <section id="view-linking" class="hidden">
+            <div class="nav-row">
+                <button class="back-btn" data-nav="home" type="button">← Home</button>
+            </div>
+            <h2>Data Linking</h2>
+            <p>Name values in source files, insert links into Word templates, then let the watcher update files when you save Excel.</p>
+
+            <div class="section-block">
+                <h3>1. Project folder</h3>
+                <p id="linking-folder-label" class="hint">No project loaded yet.</p>
+                <div class="inline-field">
+                    <label for="current-doc-path">This open file (relative name in the folder)</label>
+                    <input type="text" id="current-doc-path" placeholder="Report.docx" />
+                </div>
+                <div class="inline-field">
+                    <label for="project-folder-path">Full project folder path (if not detected)</label>
+                    <input type="text" id="project-folder-path" placeholder="C:\Jobs\Acme" />
+                </div>
+                <p id="auto-update-status" class="hint">Auto-update: checking…</p>
+                <button id="download-catalog" class="secondary-btn" type="button">Download .office-links.json</button>
+                <button id="clear-catalog" class="secondary-btn" type="button" style="margin-top:8px;">Clear all anchors &amp; links</button>
+            </div>
+
+            <div class="section-block">
+                <h3>2. Create anchor in open file</h3>
+                <p class="hint">Select a cell (Excel) or text (Word), then name it.</p>
+                <div class="inline-field">
+                    <label for="anchor-label">Anchor name</label>
+                    <input type="text" id="anchor-label" placeholder="Client Name" />
+                </div>
+                <button id="create-anchor" class="primary-btn" type="button">Create anchor</button>
+            </div>
+
+            <div class="section-block">
+                <h3>3. Insert link into open Word doc</h3>
+                <div class="inline-field">
+                    <label for="anchor-select">Anchor</label>
+                    <select id="anchor-select"></select>
+                </div>
+                <button id="insert-link" class="primary-btn" type="button">Insert link</button>
+                <div id="anchor-list" class="anchor-list"></div>
+            </div>
+
+            <div class="section-block">
+                <h3>4. Links in this project</h3>
+                <button id="refresh-this-doc" class="secondary-btn" type="button">Refresh this document</button>
+                <p class="hint">PC setup once: double-click tools\update-project-links\install-watcher.bat. After that, Save Excel updates linked Word files on disk. Refresh only updates the open Word file.</p>
+                <div id="link-list" class="link-list"></div>
+            </div>
+
+            <p id="linking-status"></p>
+        </section>
+
     </div>
 </body>
 
