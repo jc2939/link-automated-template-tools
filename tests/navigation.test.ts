@@ -4,10 +4,13 @@ describe("isViewId", () => {
   it("accepts registered view ids", () => {
     expect(isViewId("home")).toBe(true);
     expect(isViewId("images")).toBe(true);
+    expect(isViewId("project")).toBe(true);
+    expect(isViewId("linking")).toBe(true);
+
   });
 
   it("rejects unknown or missing values", () => {
-    expect(isViewId("linking")).toBe(false);
+    expect(isViewId("view that doesn't exist")).toBe(false);
     expect(isViewId("")).toBe(false);
     expect(isViewId(null)).toBe(false);
   });
