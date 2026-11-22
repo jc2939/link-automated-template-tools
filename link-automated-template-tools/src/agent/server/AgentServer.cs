@@ -23,7 +23,7 @@ public static class AgentServer
     /// syncing immediately, then the HTTP side is built on top of it.
     /// </summary>
     /// <returns>Exit code: 0 on a normal stop, or when another agent already owns the port.</returns>
-    public static async Task<int> RunAsync()
+    public static async Task<int> RunAsync(CancellationToken cancellationToken = default)
     {
         // Port: OFFICE_LINKS_PORT if set (tests use 17835), else 17834, which the add-in expects.
         var port = int.TryParse(Environment.GetEnvironmentVariable("OFFICE_LINKS_PORT"), out var p) ? p : 17834;

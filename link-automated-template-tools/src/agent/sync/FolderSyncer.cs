@@ -53,6 +53,7 @@ public sealed class FolderSyncer
     public static bool IsTransient(Exception ex) =>
         ex is UnauthorizedAccessException
         || ex is InvalidDataException
+        || ex is FileFormatException
         || ex is OpenXmlPackageException
         || (ex is IOException && ex is not FileNotFoundException && ex is not DirectoryNotFoundException);
 
