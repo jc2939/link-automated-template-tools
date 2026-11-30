@@ -3,4 +3,3 @@ link-automated-template-tools/coverage
 bin/
 obj/
 **/coverage.json
-**/ProjectLinks.Agent.exe
