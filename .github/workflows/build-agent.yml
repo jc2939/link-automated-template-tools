@@ -17,7 +17,7 @@ jobs:
     runs-on: windows-latest
     defaults:
       run:
-        working-directory: agent   # the folder that contains the agent's .csproj
+        working-directory: link-automated-template-tools/src/agent   # the folder that contains the agent's .csproj
 
     steps:
       - uses: actions/checkout@v4
