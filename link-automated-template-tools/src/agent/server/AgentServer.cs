@@ -52,11 +52,22 @@ public static class AgentServer
         // allowed origins, and answers the browser's "preflight" OPTIONS requests directly.
         app.Use(async (ctx, next) =>
         {
+            // A same-origin GET carries no Origin header, so a page that tricks the browser into
+            // resolving its own hostname to 127.0.0.1 ("DNS rebinding") would skip the check below.
+            // Requiring a loopback Host closes that hole.
+            var host = ctx.Request.Host.Host;
+            if (host != "127.0.0.1" && !host.Equals("localhost", StringComparison.OrdinalIgnoreCase))
+            {
+                ctx.Response.StatusCode = 403;
+                return;
+            }
+
             var origin = ctx.Request.Headers.Origin.ToString();
             if (origin.Length > 0)
             {
                 if (!anyOrigin && !allowedOrigins.Contains(origin, StringComparer.OrdinalIgnoreCase))
                 {
+                    Console.WriteLine($"Rejected request from origin {origin}. Allowed: {string.Join(", ", allowedOrigins)}");
                     ctx.Response.StatusCode = 403;
                     return;
                 }

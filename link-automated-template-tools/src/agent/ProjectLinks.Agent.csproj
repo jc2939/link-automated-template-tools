@@ -4,6 +4,25 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Keeps the exe name stable (install.bat looks for ProjectLinks.Agent.exe). -->
+    <AssemblyName>ProjectLinks.Agent</AssemblyName>
+  </PropertyGroup>
+
+  <!--
+    Tester build: no console window, logs to %LOCALAPPDATA%\ProjectLinks\agent.log, one
+    self-contained exe so nothing needs installing. Only applies when you pass the flag:
+
+      dotnet publish -c Release -p:AgentBackground=true -o publish
+
+    A normal build/run (dotnet run, dotnet build) is unchanged: console app, prints to the terminal.
+  -->
+  <PropertyGroup Condition="'$(AgentBackground)' == 'true'">
+    <OutputType>WinExe</OutputType>
+    <DefineConstants>$(DefineConstants);AGENT_BACKGROUND</DefineConstants>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>
 
   <ItemGroup>

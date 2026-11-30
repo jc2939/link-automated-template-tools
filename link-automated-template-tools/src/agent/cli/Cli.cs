@@ -43,7 +43,7 @@ public static class Cli
         {
             return command switch
             {
-                "serve" => await AgentServer.RunAsync(),
+                "serve" => await Serve(),
                 "apply" => Apply(options),
                 "register" => Register(options),
                 _ => Usage(1),
@@ -128,6 +128,23 @@ public static class Cli
         Console.WriteLine($"Enabled auto-update for: {folder}");
         Console.WriteLine($"Registry: {registry.FilePath}");
         return 0;
+    }
+
+    /// <summary>
+    /// "serve": run the HTTP server. Exits quietly if another agent is already running for this
+    /// user. In the tester build (AGENT_BACKGROUND) there is no console, so output goes to a log file.
+    /// </summary>
+    private static async Task<int> Serve()
+    {
+        if (!Background.TryClaimSingleInstance())
+        {
+            Console.WriteLine("Project Links agent is already running.");
+            return 0;
+        }
+#if AGENT_BACKGROUND
+        Background.RedirectConsoleToLogFile();
+#endif
+        return await AgentServer.RunAsync();
     }
 
     /// <summary>Prints help text. Returns the exit code it was given so callers can write "return Usage(1)".</summary>
