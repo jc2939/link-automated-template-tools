@@ -1,0 +1,58 @@
+name: Build agent package
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "agent/**"
+      - ".github/workflows/build-agent.yml"
+  pull_request:
+    paths:
+      - "agent/**"
+      - ".github/workflows/build-agent.yml"
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: link-automated-template-tools/src/agent   # the folder that contains the agent's .csproj
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      # Same command as install.bat /build: self-contained, windowless, single file.
+      - name: Publish
+        run: dotnet publish -c Release -p:AgentBackground=true -o bin/agent-publish
+
+      - name: Check the exe was produced
+        run: |
+          if (-not (Test-Path bin/agent-publish/ProjectLinks.Agent.exe)) {
+            Write-Error "ProjectLinks.Agent.exe missing from publish output"
+            exit 1
+          }
+
+      # Optional: set a repository variable named ADDIN_ORIGINS (Settings > Secrets and variables >
+      # Actions > Variables) to bake the hosted add-in origin into the tester installer.
+      - name: Set allowed origins in install.bat
+        if: ${{ vars.ADDIN_ORIGINS != '' }}
+        env:
+          ORIGINS: ${{ vars.ADDIN_ORIGINS }}
+        run: |
+          (Get-Content install.bat) -replace '^set "ORIGINS=.*"$', "set `"ORIGINS=$env:ORIGINS`"" | Set-Content install.bat
+
+      - name: Add installer scripts
+        run: Copy-Item install.bat, uninstall.bat bin/agent-publish/
+
+      # upload-artifact zips the folder itself, so a manual zip would give a zip inside a zip.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ProjectLinksAgent-${{ github.sha }}
+          path: link-automated-template-tools/src/agent/bin/agent-publish/
+          if-no-files-found: error
+          retention-days: 30

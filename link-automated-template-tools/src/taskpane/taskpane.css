@@ -7,6 +7,7 @@
     --accent-hover: #094b8c;
     --border: #d1d5db;
     --success: #0f7b3a;
+    --danger: #b42318;
 }
 
 * { box-sizing: border-box; }
@@ -30,6 +31,8 @@ p {
     line-height: 1.4;
     font-size: 0.92rem;
 }
+
+/* ---------- Navigation ---------- */
 
 .nav-row {
     display: flex;
@@ -57,18 +60,22 @@ p {
     margin-top: 16px;
 }
 
-.feature-btn, .primary-btn {
+/* ---------- Buttons ---------- */
+
+.feature-btn, .primary-btn, .secondary-btn {
     border: none;
     border-radius: 8px;
     padding: 12px 14px;
     cursor: pointer;
     font-size: 0.95rem;
+}
+
+.feature-btn, .primary-btn {
     background: var(--accent);
     color: #fff;
 }
 
 .feature-btn { text-align: left; }
-.primary-btn { text-align: center; width: 100%; }
 .feature-btn:hover, .primary-btn:hover { background: var(--accent-hover); }
 
 .feature-btn small {
@@ -79,14 +86,44 @@ p {
     font-weight: normal;
 }
 
-#folderInput { width: 100%; margin: 8px 0 12px; }
+.secondary-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
 
-#status-message {
+.secondary-btn:hover { background: #eef2f7; }
+
+.primary-btn, .secondary-btn {
+    text-align: center;
+    width: 100%;
+}
+
+.toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+/* ---------- Status and hints ---------- */
+
+#status-message, #project-status, #linking-status {
     margin-top: 12px;
     color: var(--success);
     font-size: 0.9rem;
     min-height: 1.2em;
 }
+
+.hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* ---------- Images view ---------- */
+
+#folderInput { width: 100%; margin: 8px 0 12px; }
 
 #imageWidth {
     width: 100%;
@@ -95,4 +132,121 @@ p {
     border: 1px solid var(--border);
     border-radius: 6px;
     font-size: 0.92rem;
+}
+
+/* ---------- Project Data view ---------- */
+
+.field-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.field-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.field-card label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+}
+
+.field-card input[type="text"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.92rem;
+    margin-bottom: 8px;
+}
+
+.field-actions { display: flex; gap: 8px; }
+
+.field-actions button {
+    flex: 1;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #eef2f7;
+    padding: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.field-actions .insert-btn {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.field-actions .remove-btn {
+    color: var(--danger);
+    background: #fff;
+}
+
+/* ---------- Data Linking view ---------- */
+
+.section-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0;
+}
+
+.section-block h3 { margin: 0 0 8px; font-size: 0.95rem; }
+
+.inline-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.inline-field label { font-size: 0.8rem; color: var(--muted); }
+
+.inline-field input, .inline-field select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.92rem;
+}
+
+.anchor-list, .link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.list-item {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    background: #fafbfc;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.list-item .list-item-body { flex: 1; min-width: 0; }
+.list-item strong { display: block; margin-bottom: 2px; }
+.list-item .meta { color: var(--muted); font-size: 0.78rem; }
+
+.list-item .remove-btn {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--danger);
+    border-radius: 6px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-size: 0.75rem;
 }
